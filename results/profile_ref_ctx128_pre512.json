@@ -1,0 +1,292 @@
+{
+  "model": "Qwen/Qwen3-4B",
+  "ops": {
+    "embedding": "torch",
+    "rmsnorm": "torch",
+    "linear": "torch",
+    "rope": "torch",
+    "kv_write": "torch",
+    "attention": "torch",
+    "silu_mul": "torch",
+    "add": "torch",
+    "add_rmsnorm": "torch",
+    "linear_w8": "torch",
+    "linear_w4": "torch"
+  },
+  "args": {
+    "model": "Qwen/Qwen3-4B",
+    "ops": "all=torch",
+    "quant": null,
+    "no_fuse": true,
+    "context": 128,
+    "prefill": 512,
+    "steps": 7
+  },
+  "decode": {
+    "wall_us": 107475.533203125,
+    "busy_us": 22429.6142578125,
+    "kernels": 2063,
+    "copies": 2,
+    "rows": {
+      "embedding": {
+        "gpu_us": 2.9,
+        "kernels": 1,
+        "cpu_us": 69.006,
+        "calls": 1
+      },
+      "rmsnorm[input]": {
+        "gpu_us": 570.6130000000003,
+        "kernels": 288,
+        "cpu_us": 11609.823000000002,
+        "calls": 36
+      },
+      "linear[q]": {
+        "gpu_us": 1748.614,
+        "kernels": 36,
+        "cpu_us": 2858.2169999999996,
+        "calls": 36
+      },
+      "linear[k]": {
+        "gpu_us": 513.9800000000001,
+        "kernels": 36,
+        "cpu_us": 2800.369,
+        "calls": 36
+      },
+      "linear[v]": {
+        "gpu_us": 517.617,
+        "kernels": 36,
+        "cpu_us": 2811.6660000000006,
+        "calls": 36
+      },
+      "rmsnorm[q_norm]": {
+        "gpu_us": 597.5519999999999,
+        "kernels": 288,
+        "cpu_us": 12682.798999999999,
+        "calls": 36
+      },
+      "rmsnorm[k_norm]": {
+        "gpu_us": 563.436000000001,
+        "kernels": 288,
+        "cpu_us": 12339.827,
+        "calls": 36
+      },
+      "rope": {
+        "gpu_us": 991.5769999999999,
+        "kernels": 360,
+        "cpu_us": 14599.738,
+        "calls": 36
+      },
+      "kv_write": {
+        "gpu_us": 201.97399999999993,
+        "kernels": 72,
+        "cpu_us": 3589.751,
+        "calls": 36
+      },
+      "attention": {
+        "gpu_us": 625.5190000000001,
+        "kernels": 72,
+        "cpu_us": 5759.014,
+        "calls": 36
+      },
+      "linear[o]": {
+        "gpu_us": 1739.7500000000005,
+        "kernels": 36,
+        "cpu_us": 2927.0270000000005,
+        "calls": 36
+      },
+      "add": {
+        "gpu_us": 125.97,
+        "kernels": 72,
+        "cpu_us": 3106.8810000000003,
+        "calls": 72
+      },
+      "rmsnorm[post]": {
+        "gpu_us": 598.2030000000009,
+        "kernels": 288,
+        "cpu_us": 11798.092999999999,
+        "calls": 36
+      },
+      "linear[gate]": {
+        "gpu_us": 3920.4070000000006,
+        "kernels": 36,
+        "cpu_us": 3049.9500000000003,
+        "calls": 36
+      },
+      "linear[up]": {
+        "gpu_us": 3922.5350000000003,
+        "kernels": 36,
+        "cpu_us": 2354.1279999999997,
+        "calls": 36
+      },
+      "silu_mul": {
+        "gpu_us": 142.05499999999998,
+        "kernels": 72,
+        "cpu_us": 2673.475,
+        "calls": 36
+      },
+      "linear[down]": {
+        "gpu_us": 3976.661,
+        "kernels": 36,
+        "cpu_us": 2747.7940000000003,
+        "calls": 36
+      },
+      "rmsnorm[final]": {
+        "gpu_us": 16.817,
+        "kernels": 8,
+        "cpu_us": 473.687,
+        "calls": 1
+      },
+      "linear[lm_head]": {
+        "gpu_us": 1638.941,
+        "kernels": 1,
+        "cpu_us": 88.725,
+        "calls": 1
+      },
+      "(outside ops)": {
+        "gpu_us": 14.466000000000001,
+        "kernels": 1,
+        "cpu_us": 0.0,
+        "calls": 0
+      }
+    }
+  },
+  "decode_unprofiled_ms": 43.28377549995821,
+  "decode_graph_ms": 21.281159500176727,
+  "prefill": {
+    "wall_us": 103027.818359375,
+    "busy_us": 69851.931640625,
+    "kernels": 2099,
+    "copies": 110,
+    "rows": {
+      "embedding": {
+        "gpu_us": 7.38,
+        "kernels": 1,
+        "cpu_us": 120.109,
+        "calls": 1
+      },
+      "rmsnorm[input]": {
+        "gpu_us": 1201.5589999999993,
+        "kernels": 288,
+        "cpu_us": 8192.122,
+        "calls": 36
+      },
+      "linear[q]": {
+        "gpu_us": 5746.361999999999,
+        "kernels": 36,
+        "cpu_us": 3328.37,
+        "calls": 36
+      },
+      "linear[k]": {
+        "gpu_us": 1868.0899999999995,
+        "kernels": 72,
+        "cpu_us": 3269.8739999999993,
+        "calls": 36
+      },
+      "linear[v]": {
+        "gpu_us": 1882.4279999999999,
+        "kernels": 72,
+        "cpu_us": 3024.886,
+        "calls": 36
+      },
+      "rmsnorm[q_norm]": {
+        "gpu_us": 1753.1980000000008,
+        "kernels": 288,
+        "cpu_us": 8632.666,
+        "calls": 36
+      },
+      "rmsnorm[k_norm]": {
+        "gpu_us": 680.974,
+        "kernels": 288,
+        "cpu_us": 11230.939,
+        "calls": 36
+      },
+      "rope": {
+        "gpu_us": 2355.789999999999,
+        "kernels": 360,
+        "cpu_us": 15704.354,
+        "calls": 36
+      },
+      "kv_write": {
+        "gpu_us": 249.51099999999994,
+        "kernels": 72,
+        "cpu_us": 3630.8369999999995,
+        "calls": 36
+      },
+      "attention": {
+        "gpu_us": 1815.2010000000005,
+        "kernels": 36,
+        "cpu_us": 4049.358,
+        "calls": 36
+      },
+      "linear[o]": {
+        "gpu_us": 5790.160999999997,
+        "kernels": 36,
+        "cpu_us": 3850.492,
+        "calls": 36
+      },
+      "add": {
+        "gpu_us": 665.631,
+        "kernels": 72,
+        "cpu_us": 3094.445999999999,
+        "calls": 72
+      },
+      "rmsnorm[post]": {
+        "gpu_us": 1279.5480000000002,
+        "kernels": 288,
+        "cpu_us": 10301.186999999998,
+        "calls": 36
+      },
+      "linear[gate]": {
+        "gpu_us": 13810.033000000001,
+        "kernels": 36,
+        "cpu_us": 3103.8019999999997,
+        "calls": 36
+      },
+      "linear[up]": {
+        "gpu_us": 13684.090000000004,
+        "kernels": 36,
+        "cpu_us": 2513.7070000000003,
+        "calls": 36
+      },
+      "silu_mul": {
+        "gpu_us": 1623.2529999999992,
+        "kernels": 72,
+        "cpu_us": 2409.63,
+        "calls": 36
+      },
+      "linear[down]": {
+        "gpu_us": 13749.99,
+        "kernels": 36,
+        "cpu_us": 3024.9139999999993,
+        "calls": 36
+      },
+      "rmsnorm[final]": {
+        "gpu_us": 33.29,
+        "kernels": 8,
+        "cpu_us": 176.601,
+        "calls": 1
+      },
+      "linear[lm_head]": {
+        "gpu_us": 1642.043,
+        "kernels": 1,
+        "cpu_us": 68.509,
+        "calls": 1
+      },
+      "(outside ops)": {
+        "gpu_us": 13.439,
+        "kernels": 1,
+        "cpu_us": 0.0,
+        "calls": 0
+      }
+    }
+  },
+  "prefill_unprofiled_ms": 76.26856600018073,
+  "env": {
+    "time": "2026-12-09T10:59:34",
+    "gpu": "NVIDIA GeForce RTX 4070 SUPER, 621.01, 8438 MiB, 12282 MiB",
+    "gpu_state": "390 MHz, 5001 MHz, 220.00 W, 33.74 W, 47.70, P3",
+    "torch": "torch 2.15.0+cu134 cuda 13.4",
+    "git": "f73b3bf",
+    "git_dirty": true
+  }
+}

@@ -1,0 +1,9 @@
+config,j_per_token,avg_power_w,tok_s
+PyTorch eager,4.7689,110.8041,23.1399
+PyTorch + graph,3.5935,171.8411,48.1333
+ours bf16,3.0164,164.0651,54.5154
+ours int8,2.0121,179.6902,95.8144
+ours int4 RTN,1.6006,200.5323,146.2351
+ours int4 AWQ,1.6621,206.4739,145.6576
+vLLM bf16,3.4105,177.96,52.1916
+vLLM int4 AWQ,1.23,168.225,136.9446

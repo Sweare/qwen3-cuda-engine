@@ -1,0 +1,49 @@
+{
+  "engine": "mine",
+  "tag": "ref",
+  "ops": {
+    "embedding": "torch",
+    "rmsnorm": "torch",
+    "linear": "torch",
+    "rope": "torch",
+    "kv_write": "torch",
+    "attention": "torch",
+    "silu_mul": "torch",
+    "add": "torch",
+    "add_rmsnorm": "torch",
+    "linear_w8": "torch",
+    "linear_w4": "torch"
+  },
+  "rows": [
+    {
+      "model": "Qwen/Qwen3-0.6B",
+      "layers": 28,
+      "layer_MB": 30.00439453125,
+      "lm_head_MB": 296.75,
+      "distinct_ms": 4.865664005279541,
+      "shared_ms": 4.847104072570801,
+      "speedup": 1.0038290765848765,
+      "sol_distinct_ms": 2.534092206179957,
+      "sol_shared_dram_ms": 0.7283361733244903
+    },
+    {
+      "model": "Qwen/Qwen3-4B",
+      "layers": 36,
+      "layer_MB": 192.51025390625,
+      "lm_head_MB": 741.875,
+      "distinct_ms": 21.540095329284668,
+      "shared_ms": 21.504847526550293,
+      "speedup": 1.001639063131736,
+      "sol_distinct_ms": 17.10144693297961,
+      "sol_shared_dram_ms": 2.0827465265377616
+    }
+  ],
+  "env": {
+    "time": "2026-12-04T15:39:00",
+    "gpu": "NVIDIA GeForce RTX 4070 SUPER, 621.01, 9462 MiB, 12282 MiB",
+    "gpu_state": "2730 MHz, 10251 MHz, 220.00 W, 146.38 W, 54.30, P2",
+    "torch": "torch 2.15.0+cu134 cuda 13.4",
+    "git": "568ce0f",
+    "git_dirty": true
+  }
+}

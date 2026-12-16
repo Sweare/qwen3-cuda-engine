@@ -1,0 +1,6 @@
+model,quant,layer_mb,distinct_ms,shared_ms,speedup,sol_distinct_ms
+Qwen/Qwen3-0.6B,bf16,30.0044,3.0544,1.7684,1.7272,2.5
+Qwen/Qwen3-1.7B,bf16,96.0083,7.9465,7.9273,1.0024,7.2165
+Qwen/Qwen3-4B,bf16,192.5103,18.02,17.99,1.0017,16.8713
+Qwen/Qwen3-1.7B,int4,24.7583,3.4619,2.6628,1.3001,2.8295
+Qwen/Qwen3-4B,int4,49.6392,6.4787,4.9621,1.3056,5.561

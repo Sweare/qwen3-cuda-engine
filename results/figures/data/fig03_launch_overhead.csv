@@ -1,0 +1,13 @@
+item,value,unit
+"CPU dispatch
+(Python -> driver)",1.831,us
+"eager launch
+(per kernel)",14.533,us
+"CUDA graph
+(per kernel)",0.714,us
+"436 launches,
+eager",6.3364,ms
+"436 launches,
+CUDA graph",0.3113,ms
+"reading 8 GB of
+weights (ideal)",16.8713,ms

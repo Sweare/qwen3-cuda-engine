@@ -1,0 +1,13 @@
+model,format,decode_tok_s,ppl,model_id
+0.6B,bf16,306.7354,20.9629,Qwen/Qwen3-0.6B
+0.6B,int8,427.6052,21.0574,Qwen/Qwen3-0.6B
+0.6B,int4 RTN,514.8169,29.9272,Qwen/Qwen3-0.6B
+0.6B,int4 AWQ,501.536,25.6697,Qwen/Qwen3-0.6B
+1.7B,bf16,121.4962,16.7187,Qwen/Qwen3-1.7B
+1.7B,int8,193.6287,16.4516,Qwen/Qwen3-1.7B
+1.7B,int4 RTN,270.8835,22.6001,Qwen/Qwen3-1.7B
+1.7B,int4 AWQ,268.871,17.8971,Qwen/Qwen3-1.7B
+4B,bf16,54.5154,13.6589,Qwen/Qwen3-4B
+4B,int8,95.8144,13.6999,Qwen/Qwen3-4B
+4B,int4 RTN,146.2351,15.9432,Qwen/Qwen3-4B
+4B,int4 AWQ,145.6576,14.3469,Qwen/Qwen3-4B

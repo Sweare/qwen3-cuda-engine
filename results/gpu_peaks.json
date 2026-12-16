@@ -1,0 +1,987 @@
+{
+  "meta": {
+    "generated": "2026-12-09T09:59:49",
+    "quick": false,
+    "sustain_seconds": 60,
+    "runtime_s": 197.7
+  },
+  "device": {
+    "name": "NVIDIA GeForce RTX 4070 SUPER",
+    "compute_capability": "8.9",
+    "sm_count": 56,
+    "l2_cache_mb": 48.0,
+    "vram_gb": 11.99,
+    "memory_bus_width_bits": 192,
+    "max_sm_clock_mhz": 3105,
+    "max_mem_clock_mhz": 10501,
+    "power_limit_w": 220.0,
+    "pcie_max_gen": 4,
+    "pcie_max_width": 16,
+    "driver": "621.01",
+    "torch": "2.15.0+cu134",
+    "torch_cuda": "13.4",
+    "python": "3.12.3",
+    "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "wsl": true
+  },
+  "spec": {
+    "matched": "RTX 4070 SUPER",
+    "bw_gbs": 504.2,
+    "fp32_tflops": 35.48,
+    "tf32_tflops": 35.48,
+    "fp16_tflops_fp32acc": 70.96,
+    "fp16_tflops_fp16acc": 141.9,
+    "bf16_tflops": 70.96,
+    "rated_boost_mhz": 2475
+  },
+  "bandwidth": {
+    "test_size_mb": 1024.0,
+    "copy_gbs": 433.296,
+    "read_gbs": 476.842,
+    "write_gbs": 468.533,
+    "best_gbs": 476.842,
+    "mem_clock_under_load_mhz": 10251,
+    "ceiling_at_load_clock_gbs": 492.048,
+    "spec_gbs": 504.2,
+    "sweep": [
+      {
+        "mb": 1.0,
+        "gbs": 66.1
+      },
+      {
+        "mb": 2.0,
+        "gbs": 132.1
+      },
+      {
+        "mb": 4.0,
+        "gbs": 201.0
+      },
+      {
+        "mb": 8.0,
+        "gbs": 468.1
+      },
+      {
+        "mb": 16.0,
+        "gbs": 963.8
+      },
+      {
+        "mb": 32.0,
+        "gbs": 481.9
+      },
+      {
+        "mb": 64.0,
+        "gbs": 431.2
+      },
+      {
+        "mb": 128.0,
+        "gbs": 433.3
+      },
+      {
+        "mb": 256.0,
+        "gbs": 434.0
+      },
+      {
+        "mb": 512.0,
+        "gbs": 433.1
+      },
+      {
+        "mb": 1024.0,
+        "gbs": 433.9
+      }
+    ],
+    "rounds_gbs": {
+      "copy": [
+        433.3,
+        433.2,
+        433.3,
+        433.1,
+        432.6
+      ],
+      "read": [
+        476.8,
+        476.8,
+        476.8,
+        476.8,
+        476.8
+      ],
+      "write": [
+        468.3,
+        468.4,
+        468.3,
+        468.3,
+        468.5
+      ]
+    },
+    "copy_pct_spec": 85.937,
+    "copy_pct_ceiling": 88.06,
+    "read_pct_spec": 94.574,
+    "read_pct_ceiling": 96.91,
+    "write_pct_spec": 92.926,
+    "write_pct_ceiling": 95.221
+  },
+  "compute": {
+    "N": 8192,
+    "fp32_cuda_cores": {
+      "tflops": 20.989,
+      "best_tflops": 22.5,
+      "sm_clock_under_load_mhz": 1920,
+      "pct_spec": 59.158,
+      "pct_spec_at_load_clock": 76.258,
+      "intensity_flop_per_byte": 1365.333,
+      "kernel": "void cutlass::Kernel2<cutlass_80_simt_sgemm_256x128_8x4_nn_align1>(cutlass_80_simt_sgemm_256x128_8x4_nn_align1::Params)",
+      "hardware": "CUDA cores",
+      "precision_setting": "highest"
+    },
+    "tf32_tensor": {
+      "tflops": 36.302,
+      "best_tflops": 36.76,
+      "sm_clock_under_load_mhz": 2595,
+      "pct_spec": 102.316,
+      "pct_spec_at_load_clock": 97.585,
+      "intensity_flop_per_byte": 1365.333,
+      "kernel": "void cutlass::Kernel2<cutlass_80_tensorop_s1688gemm_256x128_16x3_nn_align4>(cutlass_80_tensorop_s1688gemm_256x128_16x3_nn_align4::Params)",
+      "hardware": "tensor cores",
+      "precision_setting": "high"
+    },
+    "fp16_tensor": {
+      "tflops": 71.524,
+      "best_tflops": 72.963,
+      "sm_clock_under_load_mhz": 2610,
+      "pct_spec": 100.794,
+      "pct_spec_at_load_clock": 95.581,
+      "intensity_flop_per_byte": 2730.667,
+      "kernel": "ampere_fp16_s16816gemm_fp16_256x128_ldg8_f2f_stages_32x3_nn",
+      "hardware": "tensor cores",
+      "precision_setting": null
+    },
+    "bf16_tensor": {
+      "tflops": 72.35,
+      "best_tflops": 73.287,
+      "sm_clock_under_load_mhz": 2640,
+      "pct_spec": 101.959,
+      "pct_spec_at_load_clock": 95.587,
+      "intensity_flop_per_byte": 2730.667,
+      "kernel": "ampere_bf16_s16816gemm_bf16_256x128_ldg8_f2f_stages_32x3_nn",
+      "hardware": "tensor cores",
+      "precision_setting": null
+    }
+  },
+  "roofline_sweep": [
+    {
+      "N": 128,
+      "intensity": 42.667,
+      "predicted_tflops": 20.345,
+      "tflops": 0.13,
+      "us_per_call": 32.304,
+      "bound": "memory"
+    },
+    {
+      "N": 256,
+      "intensity": 85.333,
+      "predicted_tflops": 40.691,
+      "tflops": 1.075,
+      "us_per_call": 31.2,
+      "bound": "memory"
+    },
+    {
+      "N": 512,
+      "intensity": 170.667,
+      "predicted_tflops": 71.524,
+      "tflops": 7.42,
+      "us_per_call": 36.176,
+      "bound": "compute"
+    },
+    {
+      "N": 1024,
+      "intensity": 341.333,
+      "predicted_tflops": 71.524,
+      "tflops": 50.382,
+      "us_per_call": 42.624,
+      "bound": "compute"
+    },
+    {
+      "N": 2048,
+      "intensity": 682.667,
+      "predicted_tflops": 71.524,
+      "tflops": 66.011,
+      "us_per_call": 260.256,
+      "bound": "compute"
+    },
+    {
+      "N": 4096,
+      "intensity": 1365.333,
+      "predicted_tflops": 71.524,
+      "tflops": 68.969,
+      "us_per_call": 1992.768,
+      "bound": "compute"
+    },
+    {
+      "N": 8192,
+      "intensity": 2730.667,
+      "predicted_tflops": 71.524,
+      "tflops": 72.83,
+      "us_per_call": 15096.96,
+      "bound": "compute"
+    }
+  ],
+  "decode_sweep": [
+    {
+      "B": 1,
+      "intensity": 1.0,
+      "predicted_tflops": 0.477,
+      "tflops": 0.459,
+      "effective_gbs": 458.835,
+      "us_per_call": 292.608
+    },
+    {
+      "B": 2,
+      "intensity": 1.999,
+      "predicted_tflops": 0.953,
+      "tflops": 0.907,
+      "effective_gbs": 453.911,
+      "us_per_call": 295.872
+    },
+    {
+      "B": 4,
+      "intensity": 3.995,
+      "predicted_tflops": 1.905,
+      "tflops": 1.797,
+      "effective_gbs": 449.81,
+      "us_per_call": 298.752
+    },
+    {
+      "B": 8,
+      "intensity": 7.981,
+      "predicted_tflops": 3.805,
+      "tflops": 3.553,
+      "effective_gbs": 445.161,
+      "us_per_call": 302.24
+    },
+    {
+      "B": 16,
+      "intensity": 15.922,
+      "predicted_tflops": 7.592,
+      "tflops": 6.943,
+      "effective_gbs": 436.042,
+      "us_per_call": 309.312
+    },
+    {
+      "B": 32,
+      "intensity": 31.691,
+      "predicted_tflops": 15.111,
+      "tflops": 14.665,
+      "effective_gbs": 462.769,
+      "us_per_call": 292.864
+    },
+    {
+      "B": 64,
+      "intensity": 62.774,
+      "predicted_tflops": 29.933,
+      "tflops": 28.173,
+      "effective_gbs": 448.806,
+      "us_per_call": 304.896
+    },
+    {
+      "B": 128,
+      "intensity": 123.188,
+      "predicted_tflops": 58.741,
+      "tflops": 53.14,
+      "effective_gbs": 431.371,
+      "us_per_call": 323.296
+    },
+    {
+      "B": 256,
+      "intensity": 237.449,
+      "predicted_tflops": 71.524,
+      "tflops": 64.313,
+      "effective_gbs": 270.85,
+      "us_per_call": 534.256
+    },
+    {
+      "B": 512,
+      "intensity": 442.811,
+      "predicted_tflops": 71.524,
+      "tflops": 65.052,
+      "effective_gbs": 146.906,
+      "us_per_call": 1056.384
+    },
+    {
+      "B": 1024,
+      "intensity": 780.19,
+      "predicted_tflops": 71.524,
+      "tflops": 68.837,
+      "effective_gbs": 88.231,
+      "us_per_call": 1996.576
+    }
+  ],
+  "launch": {
+    "ops_per_measurement": 10000,
+    "cpu_dispatch_us": 1.831,
+    "eager_events_us": 14.656,
+    "eager_wall_us": 14.533,
+    "graph_us": 0.714,
+    "graph_speedup": 20.356
+  },
+  "sustained": {
+    "matmul_fp16": {
+      "seconds": 60.1,
+      "first_5s": 71.481,
+      "sustained": 71.13,
+      "worst_slice": 70.817,
+      "peak_temp_c": 80,
+      "avg_power_w": 219.65,
+      "max_power_w": 220.229,
+      "sm_mhz_min": 2595,
+      "sm_mhz_max": 2625,
+      "mem_mhz_min": 10251,
+      "joules": 13192.99,
+      "energy_source": "nvml_energy_counter",
+      "work_per_joule": 325028317942.059,
+      "throttle_reasons": [
+        "sw_power_cap"
+      ],
+      "slices": [
+        {
+          "t": 1.0,
+          "rate": 71.481
+        },
+        {
+          "t": 2.0,
+          "rate": 71.622
+        },
+        {
+          "t": 3.0,
+          "rate": 71.35
+        },
+        {
+          "t": 4.0,
+          "rate": 71.482
+        },
+        {
+          "t": 5.0,
+          "rate": 71.378
+        },
+        {
+          "t": 6.0,
+          "rate": 71.361
+        },
+        {
+          "t": 7.0,
+          "rate": 71.42
+        },
+        {
+          "t": 8.01,
+          "rate": 71.259
+        },
+        {
+          "t": 9.01,
+          "rate": 71.406
+        },
+        {
+          "t": 10.01,
+          "rate": 71.217
+        },
+        {
+          "t": 11.01,
+          "rate": 71.49
+        },
+        {
+          "t": 12.02,
+          "rate": 71.025
+        },
+        {
+          "t": 13.02,
+          "rate": 71.457
+        },
+        {
+          "t": 14.02,
+          "rate": 71.096
+        },
+        {
+          "t": 15.01,
+          "rate": 72.328
+        },
+        {
+          "t": 16.01,
+          "rate": 71.745
+        },
+        {
+          "t": 17.0,
+          "rate": 72.023
+        },
+        {
+          "t": 18.0,
+          "rate": 71.556
+        },
+        {
+          "t": 18.99,
+          "rate": 71.844
+        },
+        {
+          "t": 19.99,
+          "rate": 71.476
+        },
+        {
+          "t": 20.99,
+          "rate": 71.686
+        },
+        {
+          "t": 21.99,
+          "rate": 71.406
+        },
+        {
+          "t": 22.99,
+          "rate": 71.492
+        },
+        {
+          "t": 23.99,
+          "rate": 71.364
+        },
+        {
+          "t": 24.99,
+          "rate": 71.394
+        },
+        {
+          "t": 25.99,
+          "rate": 71.362
+        },
+        {
+          "t": 27.0,
+          "rate": 71.186
+        },
+        {
+          "t": 28.0,
+          "rate": 71.369
+        },
+        {
+          "t": 29.0,
+          "rate": 71.115
+        },
+        {
+          "t": 30.0,
+          "rate": 71.401
+        },
+        {
+          "t": 31.01,
+          "rate": 70.978
+        },
+        {
+          "t": 32.01,
+          "rate": 71.351
+        },
+        {
+          "t": 33.02,
+          "rate": 70.967
+        },
+        {
+          "t": 34.02,
+          "rate": 71.322
+        },
+        {
+          "t": 35.03,
+          "rate": 70.881
+        },
+        {
+          "t": 36.03,
+          "rate": 71.289
+        },
+        {
+          "t": 37.04,
+          "rate": 70.896
+        },
+        {
+          "t": 38.04,
+          "rate": 71.244
+        },
+        {
+          "t": 39.05,
+          "rate": 70.92
+        },
+        {
+          "t": 40.06,
+          "rate": 71.117
+        },
+        {
+          "t": 41.06,
+          "rate": 70.972
+        },
+        {
+          "t": 42.07,
+          "rate": 70.957
+        },
+        {
+          "t": 43.08,
+          "rate": 70.817
+        },
+        {
+          "t": 44.09,
+          "rate": 70.99
+        },
+        {
+          "t": 45.09,
+          "rate": 71.045
+        },
+        {
+          "t": 46.1,
+          "rate": 71.033
+        },
+        {
+          "t": 47.09,
+          "rate": 72.038
+        },
+        {
+          "t": 48.09,
+          "rate": 71.558
+        },
+        {
+          "t": 49.09,
+          "rate": 71.741
+        },
+        {
+          "t": 50.09,
+          "rate": 71.31
+        },
+        {
+          "t": 51.09,
+          "rate": 71.657
+        },
+        {
+          "t": 52.09,
+          "rate": 71.13
+        },
+        {
+          "t": 53.09,
+          "rate": 71.576
+        },
+        {
+          "t": 54.09,
+          "rate": 71.119
+        },
+        {
+          "t": 55.09,
+          "rate": 71.472
+        },
+        {
+          "t": 56.1,
+          "rate": 71.077
+        },
+        {
+          "t": 57.1,
+          "rate": 71.326
+        },
+        {
+          "t": 58.11,
+          "rate": 71.123
+        },
+        {
+          "t": 59.11,
+          "rate": 71.185
+        },
+        {
+          "t": 60.12,
+          "rate": 71.142
+        }
+      ],
+      "vs_step3_burst_pct": 99.449
+    },
+    "copy": {
+      "seconds": 60.2,
+      "first_5s": 429.129,
+      "sustained": 428.905,
+      "worst_slice": 418.322,
+      "peak_temp_c": 57,
+      "avg_power_w": 126.492,
+      "max_power_w": 127.307,
+      "sm_mhz_min": 2730,
+      "sm_mhz_max": 2730,
+      "mem_mhz_min": 10251,
+      "joules": 7611.276,
+      "energy_source": "nvml_energy_counter",
+      "work_per_joule": 3393640346.0,
+      "throttle_reasons": [],
+      "slices": [
+        {
+          "t": 0.97,
+          "rate": 430.084
+        },
+        {
+          "t": 1.94,
+          "rate": 427.051
+        },
+        {
+          "t": 2.91,
+          "rate": 429.812
+        },
+        {
+          "t": 3.89,
+          "rate": 427.334
+        },
+        {
+          "t": 4.86,
+          "rate": 429.129
+        },
+        {
+          "t": 5.82,
+          "rate": 432.656
+        },
+        {
+          "t": 6.78,
+          "rate": 433.823
+        },
+        {
+          "t": 7.75,
+          "rate": 431.699
+        },
+        {
+          "t": 8.71,
+          "rate": 432.547
+        },
+        {
+          "t": 9.68,
+          "rate": 431.095
+        },
+        {
+          "t": 10.64,
+          "rate": 431.574
+        },
+        {
+          "t": 11.61,
+          "rate": 430.565
+        },
+        {
+          "t": 12.58,
+          "rate": 430.688
+        },
+        {
+          "t": 13.55,
+          "rate": 429.992
+        },
+        {
+          "t": 14.52,
+          "rate": 430.06
+        },
+        {
+          "t": 15.48,
+          "rate": 430.031
+        },
+        {
+          "t": 16.45,
+          "rate": 429.553
+        },
+        {
+          "t": 17.42,
+          "rate": 429.544
+        },
+        {
+          "t": 18.4,
+          "rate": 428.892
+        },
+        {
+          "t": 19.36,
+          "rate": 429.857
+        },
+        {
+          "t": 20.34,
+          "rate": 428.5
+        },
+        {
+          "t": 21.31,
+          "rate": 429.803
+        },
+        {
+          "t": 22.28,
+          "rate": 428.154
+        },
+        {
+          "t": 23.25,
+          "rate": 429.838
+        },
+        {
+          "t": 24.22,
+          "rate": 427.619
+        },
+        {
+          "t": 25.19,
+          "rate": 430.01
+        },
+        {
+          "t": 26.17,
+          "rate": 427.239
+        },
+        {
+          "t": 27.14,
+          "rate": 429.739
+        },
+        {
+          "t": 28.11,
+          "rate": 426.989
+        },
+        {
+          "t": 29.08,
+          "rate": 429.932
+        },
+        {
+          "t": 30.08,
+          "rate": 418.322
+        },
+        {
+          "t": 31.05,
+          "rate": 430.196
+        },
+        {
+          "t": 32.02,
+          "rate": 426.549
+        },
+        {
+          "t": 32.99,
+          "rate": 430.135
+        },
+        {
+          "t": 33.97,
+          "rate": 426.892
+        },
+        {
+          "t": 34.94,
+          "rate": 430.096
+        },
+        {
+          "t": 35.91,
+          "rate": 426.602
+        },
+        {
+          "t": 36.88,
+          "rate": 429.987
+        },
+        {
+          "t": 37.86,
+          "rate": 427.051
+        },
+        {
+          "t": 38.81,
+          "rate": 435.478
+        },
+        {
+          "t": 39.78,
+          "rate": 431.315
+        },
+        {
+          "t": 40.74,
+          "rate": 434.052
+        },
+        {
+          "t": 41.71,
+          "rate": 430.136
+        },
+        {
+          "t": 42.67,
+          "rate": 433.23
+        },
+        {
+          "t": 43.64,
+          "rate": 429.23
+        },
+        {
+          "t": 44.61,
+          "rate": 427.244
+        },
+        {
+          "t": 45.59,
+          "rate": 425.038
+        },
+        {
+          "t": 46.56,
+          "rate": 430.351
+        },
+        {
+          "t": 47.53,
+          "rate": 428.727
+        },
+        {
+          "t": 48.5,
+          "rate": 431.009
+        },
+        {
+          "t": 49.47,
+          "rate": 428.386
+        },
+        {
+          "t": 50.44,
+          "rate": 430.629
+        },
+        {
+          "t": 51.41,
+          "rate": 428.62
+        },
+        {
+          "t": 52.38,
+          "rate": 429.712
+        },
+        {
+          "t": 53.35,
+          "rate": 428.594
+        },
+        {
+          "t": 54.32,
+          "rate": 429.662
+        },
+        {
+          "t": 55.3,
+          "rate": 428.411
+        },
+        {
+          "t": 56.27,
+          "rate": 429.041
+        },
+        {
+          "t": 57.24,
+          "rate": 428.632
+        },
+        {
+          "t": 58.21,
+          "rate": 428.768
+        },
+        {
+          "t": 59.18,
+          "rate": 428.582
+        },
+        {
+          "t": 60.16,
+          "rate": 428.454
+        }
+      ],
+      "vs_step2_burst_pct": 98.987
+    }
+  },
+  "host": {
+    "size_mb": 256,
+    "h2d_pageable_gbs": 17.337,
+    "h2d_pinned_gbs": 26.58,
+    "d2h_pageable_gbs": 16.041,
+    "d2h_pinned_gbs": 26.127,
+    "pcie_gen_under_load": 4,
+    "pcie_width_under_load": 16,
+    "pcie_theoretical_gbs": 31.504,
+    "vram_to_pcie_ratio": 17.94
+  },
+  "capacity": {
+    "free_vram_gb": 11.433,
+    "total_vram_gb": 12.878,
+    "usable_vram_gb": 10.289,
+    "bandwidth_used_gbs": 476.842,
+    "models": [
+      {
+        "model": "Qwen2.5-0.5B",
+        "precision": "fp16",
+        "weights_gb": 0.98,
+        "kv_kb_per_token": 12.0,
+        "fits": true,
+        "max_context": 757597,
+        "max_tok_s_short_ctx": 486.574,
+        "max_tok_s_4k_ctx": 462.805,
+        "est_tok_s_with_ram_offload": null
+      },
+      {
+        "model": "Qwen2.5-0.5B",
+        "precision": "int4",
+        "weights_gb": 0.245,
+        "kv_kb_per_token": 12.0,
+        "fits": true,
+        "max_context": 817412,
+        "max_tok_s_short_ctx": 1946.295,
+        "max_tok_s_4k_ctx": 1614.599,
+        "est_tok_s_with_ram_offload": null
+      },
+      {
+        "model": "Llama-3.2-1B",
+        "precision": "fp16",
+        "weights_gb": 2.48,
+        "kv_kb_per_token": 32.0,
+        "fits": true,
+        "max_context": 238322,
+        "max_tok_s_short_ctx": 192.275,
+        "max_tok_s_4k_ctx": 182.403,
+        "est_tok_s_with_ram_offload": null
+      },
+      {
+        "model": "Llama-3.2-1B",
+        "precision": "int4",
+        "weights_gb": 0.62,
+        "kv_kb_per_token": 32.0,
+        "fits": true,
+        "max_context": 295085,
+        "max_tok_s_short_ctx": 769.1,
+        "max_tok_s_4k_ctx": 632.234,
+        "est_tok_s_with_ram_offload": null
+      },
+      {
+        "model": "Llama-3.2-3B",
+        "precision": "fp16",
+        "weights_gb": 6.42,
+        "kv_kb_per_token": 112.0,
+        "fits": true,
+        "max_context": 33738,
+        "max_tok_s_short_ctx": 74.274,
+        "max_tok_s_4k_ctx": 69.21,
+        "est_tok_s_with_ram_offload": null
+      },
+      {
+        "model": "Llama-3.2-3B",
+        "precision": "int4",
+        "weights_gb": 1.605,
+        "kv_kb_per_token": 112.0,
+        "fits": true,
+        "max_context": 75721,
+        "max_tok_s_short_ctx": 297.098,
+        "max_tok_s_4k_ctx": 229.83,
+        "est_tok_s_with_ram_offload": null
+      },
+      {
+        "model": "Llama-3.1-8B",
+        "precision": "fp16",
+        "weights_gb": 16.06,
+        "kv_kb_per_token": 128.0,
+        "fits": false,
+        "max_context": 0,
+        "max_tok_s_short_ctx": null,
+        "max_tok_s_4k_ctx": null,
+        "est_tok_s_with_ram_offload": 3.892
+      },
+      {
+        "model": "Llama-3.1-8B",
+        "precision": "int4",
+        "weights_gb": 4.015,
+        "kv_kb_per_token": 128.0,
+        "fits": true,
+        "max_context": 47869,
+        "max_tok_s_short_ctx": 118.765,
+        "max_tok_s_4k_ctx": 104.757,
+        "est_tok_s_with_ram_offload": null
+      }
+    ]
+  },
+  "summary": {
+    "bw_copy_gbs": 433.296,
+    "bw_read_gbs": 476.842,
+    "bw_ceiling_gbs": 492.048,
+    "fp32_cuda_cores_tflops": 20.989,
+    "tf32_tensor_tflops": 36.302,
+    "fp16_tensor_tflops": 71.524,
+    "bf16_tensor_tflops": 72.35,
+    "ridge_flop_per_byte": {
+      "fp32_cuda_cores": 44.017,
+      "tf32_tensor": 76.13,
+      "fp16_tensor": 149.994,
+      "bf16_tensor": 151.728
+    },
+    "launch_eager_wall_us": 14.533,
+    "launch_graph_us": 0.714,
+    "fp16_sustained_tflops": 71.13,
+    "copy_sustained_gbs": 428.905,
+    "peak_temp_c": 80,
+    "throttle_under_matmul": [
+      "sw_power_cap"
+    ],
+    "h2d_pinned_gbs": 26.58,
+    "vram_to_pcie_ratio": 17.94
+  }
+}

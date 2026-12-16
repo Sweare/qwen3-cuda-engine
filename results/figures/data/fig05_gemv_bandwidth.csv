@@ -1,0 +1,16 @@
+op,format,gbs
+qkv,bf16,461.5971
+o,bf16,458.7903
+gate_up,bf16,461.9838
+down,bf16,466.9414
+lm_head,bf16,479.5818
+qkv,int8,457.4481
+o,int8,441.5514
+gate_up,int8,465.6702
+down,int8,461.1823
+lm_head,int8,474.9099
+qkv,int4,419.4345
+o,int4,413.3201
+gate_up,int4,456.7522
+down,int4,439.2921
+lm_head,int4,478.6355

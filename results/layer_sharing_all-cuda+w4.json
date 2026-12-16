@@ -1,0 +1,55 @@
+{
+  "engine": "mine",
+  "tag": "all-cuda+w4",
+  "quant": "w4",
+  "ops": {
+    "embedding": "cuda",
+    "rmsnorm": "cuda",
+    "linear": "cuda",
+    "rope": "cuda",
+    "kv_write": "cuda",
+    "attention": "cuda",
+    "silu_mul": "cuda",
+    "add": "cuda",
+    "add_rmsnorm": "cuda",
+    "linear_w8": "cuda",
+    "linear_w4": "cuda"
+  },
+  "bandwidth_gbs": 476.842,
+  "rows": [
+    {
+      "model": "Qwen/Qwen3-1.7B",
+      "quant": "w4",
+      "layers": 28,
+      "layer_MB": 24.75830078125,
+      "lm_head_MB": 593.5,
+      "distinct_ms": 3.4619359970092773,
+      "shared_ms": 2.662783980369568,
+      "speedup": 1.3001189816865262,
+      "free_vram_gb": 10.1,
+      "sol_distinct_ms": 2.829525788416289,
+      "sol_shared_dram_ms": 1.3595505765012312
+    },
+    {
+      "model": "Qwen/Qwen3-4B",
+      "quant": "w4",
+      "layers": 36,
+      "layer_MB": 49.63916015625,
+      "lm_head_MB": 741.875,
+      "distinct_ms": 6.47871994972229,
+      "shared_ms": 4.962111949920654,
+      "speedup": 1.305637602518397,
+      "free_vram_gb": 7.81,
+      "sol_distinct_ms": 5.561019943713013,
+      "sol_shared_dram_ms": 1.7405403718632169
+    }
+  ],
+  "env": {
+    "time": "2026-12-09T11:01:41",
+    "gpu": "NVIDIA GeForce RTX 4070 SUPER, 621.01, 2504 MiB, 12282 MiB",
+    "gpu_state": "2655 MHz, 10251 MHz, 220.00 W, 212.92 W, 54.60, P2",
+    "torch": "torch 2.15.0+cu134 cuda 13.4",
+    "git": "f73b3bf",
+    "git_dirty": true
+  }
+}

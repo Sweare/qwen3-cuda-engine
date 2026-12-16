@@ -1,0 +1,113 @@
+{
+  "engine": "vllm",
+  "engine_version": "0.32.0",
+  "mode": "server",
+  "model": "Qwen/Qwen3-0.6B",
+  "quant": null,
+  "flags": {
+    "dtype": "bfloat16",
+    "max_model_len": 8448,
+    "seed": 0,
+    "gpu_memory_utilization": 0.85,
+    "kv_cache_memory_bytes": 1288490189
+  },
+  "scenario": {
+    "name": "first_token_p32",
+    "prompt_len": 32,
+    "output_len": 1,
+    "batch": 1
+  },
+  "warmup": 2,
+  "runs": [
+    {
+      "wall_s": 0.010024829000030877,
+      "output_tokens": 1,
+      "total_tok_s": 99.7523249520685,
+      "ttft_ms_p50": 9.906178998789983,
+      "ttft_ms_p90": 9.906178998789983,
+      "tpot_ms": null,
+      "itl_ms_p50": null,
+      "itl_ms_p90": null,
+      "e2e_ms_p50": 9.906178998789983,
+      "decode_tok_s": null
+    },
+    {
+      "wall_s": 0.010038068998255767,
+      "output_tokens": 1,
+      "total_tok_s": 99.62075376984974,
+      "ttft_ms_p50": 9.913395999319619,
+      "ttft_ms_p90": 9.913395999319619,
+      "tpot_ms": null,
+      "itl_ms_p50": null,
+      "itl_ms_p90": null,
+      "e2e_ms_p50": 9.913395999319619,
+      "decode_tok_s": null
+    },
+    {
+      "wall_s": 0.01482389000011608,
+      "output_tokens": 1,
+      "total_tok_s": 67.458676500714,
+      "ttft_ms_p50": 14.70422099737334,
+      "ttft_ms_p90": 14.70422099737334,
+      "tpot_ms": null,
+      "itl_ms_p50": null,
+      "itl_ms_p90": null,
+      "e2e_ms_p50": 14.70422099737334,
+      "decode_tok_s": null
+    },
+    {
+      "wall_s": 0.012745800999255152,
+      "output_tokens": 1,
+      "total_tok_s": 78.457211128468,
+      "ttft_ms_p50": 12.624202001461526,
+      "ttft_ms_p90": 12.624202001461526,
+      "tpot_ms": null,
+      "itl_ms_p50": null,
+      "itl_ms_p90": null,
+      "e2e_ms_p50": 12.624202001461526,
+      "decode_tok_s": null
+    },
+    {
+      "wall_s": 0.015306075998523738,
+      "output_tokens": 1,
+      "total_tok_s": 65.33353160512527,
+      "ttft_ms_p50": 15.176605997112347,
+      "ttft_ms_p90": 15.176605997112347,
+      "tpot_ms": null,
+      "itl_ms_p50": null,
+      "itl_ms_p90": null,
+      "e2e_ms_p50": 15.176605997112347,
+      "decode_tok_s": null
+    }
+  ],
+  "summary": {
+    "wall_s": 0.012745800999255152,
+    "output_tokens": 1,
+    "total_tok_s": 78.457211128468,
+    "ttft_ms_p50": 12.624202001461526,
+    "ttft_ms_p90": 12.624202001461526,
+    "e2e_ms_p50": 12.624202001461526
+  },
+  "speed_of_light": {
+    "bandwidth_gbs": 476.842,
+    "step_gb": 1.1958272,
+    "kv_share": 0.0031169720842610035,
+    "decode_tok_s": 398.7549371681794,
+    "total_tok_s": 398.7549371681794
+  },
+  "pct_sol_decode": null,
+  "pct_sol_total": null,
+  "env": {
+    "time": "2026-12-06T21:32:44",
+    "gpu": "NVIDIA GeForce RTX 4070 SUPER, 621.01, 4415 MiB, 12282 MiB",
+    "gpu_state": "2715 MHz, 10251 MHz, 220.00 W, 152.44 W, 55.70, P2",
+    "gpu_util_pct": "13",
+    "torch": "torch 2.13.0+cu130 cuda 13.0",
+    "git": "f73b3bf",
+    "git_dirty": true
+  },
+  "sol_rederived": {
+    "from_gbs": 389.805,
+    "to_gbs": 476.842
+  }
+}

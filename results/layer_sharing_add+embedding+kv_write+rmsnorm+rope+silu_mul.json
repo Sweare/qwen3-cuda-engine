@@ -1,0 +1,38 @@
+{
+  "engine": "mine",
+  "tag": "add+embedding+kv_write+rmsnorm+rope+silu_mul",
+  "ops": {
+    "embedding": "cuda",
+    "rmsnorm": "cuda",
+    "linear": "torch",
+    "rope": "cuda",
+    "kv_write": "cuda",
+    "attention": "torch",
+    "silu_mul": "cuda",
+    "add": "cuda",
+    "add_rmsnorm": "torch",
+    "linear_w8": "torch",
+    "linear_w4": "torch"
+  },
+  "rows": [
+    {
+      "model": "Qwen/Qwen3-0.6B",
+      "layers": 28,
+      "layer_MB": 30.00439453125,
+      "lm_head_MB": 296.75,
+      "distinct_ms": 3.330048084259033,
+      "shared_ms": 3.334864020347595,
+      "speedup": 0.9985558823210848,
+      "sol_distinct_ms": 2.534092206179957,
+      "sol_shared_dram_ms": 0.7283361733244903
+    }
+  ],
+  "env": {
+    "time": "2026-12-05T18:15:59",
+    "gpu": "NVIDIA GeForce RTX 4070 SUPER, 621.01, 3960 MiB, 12282 MiB",
+    "gpu_state": "2730 MHz, 10251 MHz, 220.00 W, 142.00 W, 49.00, P2",
+    "torch": "torch 2.15.0+cu134 cuda 13.4",
+    "git": "568ce0f",
+    "git_dirty": true
+  }
+}

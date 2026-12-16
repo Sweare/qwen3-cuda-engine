@@ -1,0 +1,14 @@
+model,config,pct_sol
+0.6B,ours bf16,78.5722
+1.7B,ours bf16,88.4263
+4B,ours bf16,92.406
+0.6B,ours int8,70.0409
+1.7B,ours int8,83.699
+4B,ours int8,89.4035
+0.6B,ours int4 AWQ,59.714
+1.7B,ours int4 AWQ,77.7335
+4B,ours int4 AWQ,82.1537
+0.6B,vLLM bf16,72.8255
+1.7B,vLLM bf16,85.2978
+4B,vLLM bf16,89.9116
+4B,vLLM int4 AWQ,77.172

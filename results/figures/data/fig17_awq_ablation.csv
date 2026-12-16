@@ -1,0 +1,10 @@
+model,step,kl,ppl,ppl_increase_pct
+0.6B,int4 RTN,0.4505,29.9272,42.7624
+1.7B,int4 RTN,0.3141,22.6001,35.1789
+4B,int4 RTN,0.1775,15.9432,16.7237
+0.6B,+ activation-aware scales,0.239,24.42,16.4913
+1.7B,+ activation-aware scales,0.171,17.98,7.5444
+4B,+ activation-aware scales,0.131,14.4,5.4256
+0.6B,+ clipping search (AWQ),0.1987,25.6697,22.4529
+1.7B,+ clipping search (AWQ),0.1428,17.8971,7.0485
+4B,+ clipping search (AWQ),0.1073,14.3469,5.0366

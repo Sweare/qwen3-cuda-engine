@@ -1,0 +1,12 @@
+kernel,group,mb_read,note
+add + RMSNorm (input),norm,0.0205,x += previous output
+GEMV  W_qkv,gemv,31.4573,2560 -> 4096 + 2 x 1024
+"RMSNorm q, k  (per head)",norm,0.02,2 kernels
+"RoPE q, k",other,0.02,rotate by position
+KV-cache write,other,0.004,"append k, v"
+attention (split-K) + merge,attention,4.1943,"reads 1024 cached k, v"
+GEMV  W_o,gemv,20.9715,4096 -> 2560
+add + RMSNorm (post),norm,0.0205,x += attention output
+GEMV  W_gate_up,gemv,99.6147,2560 -> 2 x 9728
+SiLU(gate) x up,other,0.0584,
+GEMV  W_down,gemv,49.8074,9728 -> 2560

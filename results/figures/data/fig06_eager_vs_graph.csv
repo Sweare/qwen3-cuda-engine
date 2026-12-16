@@ -1,0 +1,6 @@
+config,eager_tpot_ms,graph_tpot_ms
+"PyTorch
+reference",43.2153,20.7756
+ours bf16,19.1603,18.3435
+ours int8,15.2459,10.4368
+ours int4,10.1276,6.8383

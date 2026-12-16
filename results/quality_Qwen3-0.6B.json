@@ -1,0 +1,49 @@
+{
+  "engine": "mine",
+  "model": "Qwen/Qwen3-0.6B",
+  "ops": "all=torch",
+  "ctx": 2048,
+  "windows": 146,
+  "kl_tokens": 8192,
+  "fused_weights": true,
+  "rows": [
+    {
+      "ppl": 20.962934494018555,
+      "tokens": 298862,
+      "format": "none",
+      "weights_gb": 1.19209984
+    },
+    {
+      "ppl": 21.057418823242188,
+      "tokens": 298862,
+      "kl": 0.0043779642874142155,
+      "top1_agree_pct": 96.44775390625,
+      "format": "w8",
+      "weights_gb": 0.752386048
+    },
+    {
+      "ppl": 29.92719078063965,
+      "tokens": 298862,
+      "kl": 0.4504795102402568,
+      "top1_agree_pct": 66.83349609375,
+      "format": "w4",
+      "weights_gb": 0.53837824
+    },
+    {
+      "ppl": 25.669729232788086,
+      "tokens": 298862,
+      "kl": 0.19867756264284253,
+      "top1_agree_pct": 76.52587890625,
+      "format": "w4awq",
+      "weights_gb": 0.53837824
+    }
+  ],
+  "env": {
+    "time": "2026-12-05T20:36:59",
+    "gpu": "NVIDIA GeForce RTX 4070 SUPER, 621.01, 2425 MiB, 12282 MiB",
+    "gpu_state": "2700 MHz, 10251 MHz, 220.00 W, 183.92 W, 67.10, P2",
+    "torch": "torch 2.15.0+cu134 cuda 13.4",
+    "git": "bef8b83",
+    "git_dirty": true
+  }
+}

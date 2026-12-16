@@ -1,0 +1,10 @@
+step,decode_tok_s,tpot_ms,sol_tok_s,pct_sol
+PyTorch reference (eager),23.1399,43.2153,58.9955,39.2232
++ CUDA graph,48.1333,20.7756,58.9955,81.5881
+our norm + RoPE kernels,43.6605,22.904,58.9955,74.0065
+all our kernels (eager),52.1914,19.1603,58.9955,88.4667
++ CUDA graph,54.2959,18.4176,58.9955,92.034
+"+ fused q/k/v, gate/up",54.5154,18.3435,58.9955,92.406
++ int8 weights,95.8144,10.4368,107.1707,89.4035
++ int4 weights (RTN),146.2351,6.8383,177.2988,82.4794
+int4 AWQ (same kernel),145.6576,6.8654,177.2988,82.1537

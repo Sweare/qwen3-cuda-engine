@@ -1,0 +1,55 @@
+{
+  "engine": "mine",
+  "what": "AWQ ablation: int4 RTN vs AWQ scales only vs scales + clipping search",
+  "source": "rtn and scales_clip from results/quality_Qwen3-*.json; scales-only measured 2026-12-05 with engine/awq.py (AWQ_VERSION 1, clipping disabled) and bench/quality.py settings (ctx 2048, KL on 8192 tokens), recorded in LOG.md",
+  "rows": [
+    {
+      "model": "0.6B",
+      "bf16_ppl": 20.962934494018555,
+      "rtn": {
+        "ppl": 29.92719078063965,
+        "kl": 0.4504795102402568
+      },
+      "scales": {
+        "ppl": 24.42,
+        "kl": 0.239
+      },
+      "scales_clip": {
+        "ppl": 25.669729232788086,
+        "kl": 0.19867756264284253
+      }
+    },
+    {
+      "model": "1.7B",
+      "bf16_ppl": 16.718679428100586,
+      "rtn": {
+        "ppl": 22.60012435913086,
+        "kl": 0.31413635378703475
+      },
+      "scales": {
+        "ppl": 17.98,
+        "kl": 0.171
+      },
+      "scales_clip": {
+        "ppl": 17.897092819213867,
+        "kl": 0.14276464586146176
+      }
+    },
+    {
+      "model": "4B",
+      "bf16_ppl": 13.658926010131836,
+      "rtn": {
+        "ppl": 15.943204879760742,
+        "kl": 0.17748870351351798
+      },
+      "scales": {
+        "ppl": 14.4,
+        "kl": 0.131
+      },
+      "scales_clip": {
+        "ppl": 14.346866607666016,
+        "kl": 0.10728982277214527
+      }
+    }
+  ]
+}

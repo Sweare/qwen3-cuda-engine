@@ -1,0 +1,68 @@
+{
+  "engine": "mine",
+  "tag": "all-cuda",
+  "quant": null,
+  "ops": {
+    "embedding": "cuda",
+    "rmsnorm": "cuda",
+    "linear": "cuda",
+    "rope": "cuda",
+    "kv_write": "cuda",
+    "attention": "cuda",
+    "silu_mul": "cuda",
+    "add": "cuda",
+    "add_rmsnorm": "cuda",
+    "linear_w8": "cuda",
+    "linear_w4": "cuda"
+  },
+  "bandwidth_gbs": 476.842,
+  "rows": [
+    {
+      "model": "Qwen/Qwen3-0.6B",
+      "quant": null,
+      "layers": 28,
+      "layer_MB": 30.00439453125,
+      "lm_head_MB": 296.75,
+      "distinct_ms": 3.0544320344924927,
+      "shared_ms": 1.768447995185852,
+      "speedup": 1.7271822766671137,
+      "free_vram_gb": 10.03,
+      "sol_distinct_ms": 2.499984883881873,
+      "sol_shared_dram_ms": 0.7185332164532486
+    },
+    {
+      "model": "Qwen/Qwen3-1.7B",
+      "quant": null,
+      "layers": 28,
+      "layer_MB": 96.00830078125,
+      "lm_head_MB": 593.5,
+      "distinct_ms": 7.946544170379639,
+      "shared_ms": 7.927295923233032,
+      "speedup": 1.0024280974664002,
+      "free_vram_gb": 7.79,
+      "sol_distinct_ms": 7.216532637645174,
+      "sol_shared_dram_ms": 1.5162293925451198
+    },
+    {
+      "model": "Qwen/Qwen3-4B",
+      "quant": null,
+      "layers": 36,
+      "layer_MB": 192.51025390625,
+      "lm_head_MB": 741.875,
+      "distinct_ms": 18.019999504089355,
+      "shared_ms": 17.990015983581543,
+      "speedup": 1.0016666755902373,
+      "free_vram_gb": 3.48,
+      "sol_distinct_ms": 16.871271976881232,
+      "sol_shared_dram_ms": 2.054714039451223
+    }
+  ],
+  "env": {
+    "time": "2026-12-09T11:04:08",
+    "gpu": "NVIDIA GeForce RTX 4070 SUPER, 621.01, 233 MiB, 12282 MiB",
+    "gpu_state": "2745 MHz, 10501 MHz, 220.00 W, 105.00 W, 44.50, P0",
+    "torch": "torch 2.15.0+cu134 cuda 13.4",
+    "git": "f73b3bf",
+    "git_dirty": true
+  }
+}

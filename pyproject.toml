@@ -1,0 +1,24 @@
+[project]
+name = "qwen3-cuda-engine"
+version = "0.1.0"
+description = "Standalone Qwen3 inference engine with custom CUDA kernels (BF16, INT8, INT4 AWQ) and GPU hardware microbenchmarks"
+requires-python = ">=3.11"
+dependencies = [
+    "torch==2.15.0",
+    "ninja",
+    "numpy",
+    "nvidia-ml-py>=13.615.71",
+    "pytest>=9.2.0",
+    "transformers==5.20.2",
+    "safetensors>=0.8.0",
+    "matplotlib==3.11.2",
+    "pyarrow>=18",
+]
+
+[[tool.uv.index]]
+name = "pytorch-cu134"
+url = "https://download.pytorch.org/whl/cu134"
+explicit = true
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cu134" }]
