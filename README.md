@@ -21,11 +21,11 @@ Median of 5 idle runs (`chat`: 128-token prompt, 256 generated tokens, batch 1; 
 | **This engine (INT4 AWQ)** | **2.65 GB** | **145.7 tok/s** | **82.2%** | **9.4 ms** | 489 tok/s | 1.66 J/tok | **14.35** |
 
 ### Key Findings
-- **Batch-1 decode:** Reaches **92.4%** of measured DRAM bandwidth in BF16 (`54.5` vs `53.0 tok/s` vLLM) and **145.7 tok/s** in INT4 AWQ (**+6.5%** faster than vLLM 0.32's Marlin kernel at batch 1). Across `0.6B / 1.7B / 4B`, INT4 AWQ runs at **502 / 269 / 145.7 tok/s**.
+- **Batch-1 decode:** Reaches **92.4%** of measured DRAM bandwidth in BF16 (`54.5` vs `53.0 tok/s` vLLM) and **145.7 tok/s** in pure INT4 AWQ decode (**+6.5%** faster than vLLM 0.32's Marlin kernel at batch 1; end-to-end throughput including prefill is `111` vs `136 tok/s` because INT4 prefill currently unpacks weights to BF16). Across `0.6B / 1.7B / 4B`, INT4 AWQ runs at **502 / 269 / 145.7 tok/s**.
 - **Branchless INT4 dequantization (`linear_w4.cu`):** Replaces integer-to-float (`I2F`) nibble unpacking with IEEE-754 bit manipulation (`as_float(0x4B000000u | q) - (2^23 + 8)`), reaching **457–479 GB/s** on large projections.
 - **Split-K half-warp decode attention (`attention.cu`):** 256-token splits across all 56 SMs + 16-lane half-warp `uint4` loads for `hd=128` (4 keys in flight per half-warp) reaches **449 GB/s** at 8K context (**5% faster than PyTorch SDPA** under cold L2, **2.2× faster** at 128 tokens).
 - **Speed vs. quality Pareto rule:** Qwen3-4B INT4 AWQ (`145.7 tok/s`, `2.65 GB`, WikiText-2 PPL `14.35`) strictly dominates Qwen3-1.7B BF16 (`121 tok/s`, `3.44 GB`, PPL `16.72`) on speed, VRAM, energy, and accuracy.
-- **48 MB L2 layer-sharing cliff:** Redirecting all decoder layers to layer 0 confirms zero gain (`1.00×`) when a layer exceeds the 48 MB L2 cache (`1.7B BF16` 96 MiB, `4B BF16` 192.5 MiB), and **1.30×–1.73×** below the distinct-weights DRAM wall once layers fit near/inside L2 (`0.6B BF16` 30 MiB, `1.7B INT4` 24.8 MiB, `4B INT4` 49.6 MiB).
+- **48 MB L2 layer-sharing cliff:** Redirecting all decoder layers to layer 0 confirms zero gain (`1.00×`) when a layer far exceeds the 48 MB L2 cache (`1.7B BF16` 96 MiB, `4B BF16` 192.5 MiB), direct cache reuse when layers fit inside L2 (`0.6B BF16` 30 MiB: **1.73×**, `1.7B INT4` 24.8 MiB: **1.30×**), and partial L2 cache reuse at `4B INT4` (49.6 MiB: **1.31×**).
 - **Honest scaling limits:** At batch sizes 16–32, the CUDA-core INT4 GEMV plateaus at **489 tok/s**, while vLLM's tensor-core Marlin kernel scales to **2,277 tok/s** and uses less INT4 energy (`1.23` vs `1.66 J/tok`). At 8K context, the unquantized BF16 KV cache (`1.13 GiB` / `1.21 GB`) adds ~2.7 ms/step.
 
 ![Optimization Ladder](results/figures/fig07_optimization_ladder.png)
@@ -50,7 +50,7 @@ Median of 5 idle runs (`chat`: 128-token prompt, 256 generated tokens, batch 1; 
 | `add.cu` | Residual Add | Vectorized BF16 elementwise addition |
 | `embedding.cu` | Token Lookup | Fetches embedding row using device token index |
 
-Every kernel is validated against a `float64` oracle (`bench/accuracy.py`) and a **119-test** `pytest` suite (`tests/`), achieving 31–39% lower mean numerical error than PyTorch's BF16-rounded intermediates on quantized linear and attention ops, with zero genuine greedy token mismatches across 32 teacher-forced steps.
+Every kernel is validated against a `float64` oracle (`bench/accuracy.py`) and a **119-test** `pytest` suite (`tests/`), achieving 31–39% lower mean numerical error than PyTorch's BF16-rounded intermediates on quantized linear and attention ops, with `32/32` greedy token agreement on 7 of 9 model/precision configurations and `30/32` on 4B BF16/INT8 (both differences occurring only on BF16 rounding near-ties).
 
 ---
 
