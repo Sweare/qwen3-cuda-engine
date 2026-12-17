@@ -50,13 +50,13 @@ Median of 5 idle runs (`chat`: 128-token prompt, 256 generated tokens, batch 1; 
 | `add.cu` | Residual Add | Vectorized BF16 elementwise addition |
 | `embedding.cu` | Token Lookup | Fetches embedding row using device token index |
 
-Every kernel is validated against a `float64` oracle (`bench/accuracy.py`) and a **119-test** `pytest` suite (`tests/`), achieving 35–40% lower mean numerical error than PyTorch's BF16-rounded intermediates on quantized linear and attention ops, with zero genuine greedy token mismatches across 32 teacher-forced steps.
+Every kernel is validated against a `float64` oracle (`bench/accuracy.py`) and a **119-test** `pytest` suite (`tests/`), achieving 31–39% lower mean numerical error than PyTorch's BF16-rounded intermediates on quantized linear and attention ops, with zero genuine greedy token mismatches across 32 teacher-forced steps.
 
 ---
 
 ## Quickstart
 
-Requires Python 3.11+, a CUDA-capable NVIDIA GPU (tested on CUDA 12.8 / PyTorch 2.15), and [`uv`](https://docs.astral.sh/uv/).
+Requires Python 3.11+, a CUDA-capable NVIDIA GPU (tested on CUDA 13.4 / `nvcc` 13.2, PyTorch 2.15), and [`uv`](https://docs.astral.sh/uv/).
 
 ```bash
 # 1. Install dependencies
